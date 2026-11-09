@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Christmas House &amp; Santa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #030712;
+    }
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+    canvas:active {
+      cursor: grabbing;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+      background: rgba(8, 6, 5, 0.78);
+      backdrop-filter: blur(10px);
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      padding: 24px;
+      border: 2px solid #c9933b;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #24150c, #140b06);
+      color: #fdf5e6;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      border: 1px solid #eab308;
+      border-radius: 50%;
+      background: #8f1119;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 700;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .modal-title {
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(201, 147, 59, 0.35);
+      color: #facc15;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .track-btn {
+      display: block;
+      width: 100%;
+      margin-bottom: 9px;
+      padding: 12px 15px;
+      border: 1px solid rgba(201, 147, 59, 0.4);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #fde68a;
+      cursor: pointer;
+      text-align: left;
+      font: 500 14.5px 'Plus Jakarta Sans', sans-serif;
+      transition: all 0.2s;
+    }
+    .track-btn:hover, .track-btn.playing {
+      border-color: #facc15;
+      background: rgba(185, 28, 28, 0.55);
+      color: #fff;
+    }
+    .parchment-paper {
+      min-height: 250px;
+      padding: 26px 28px;
+      border: 2px solid #854d0e;
+      border-radius: 8px;
+      background: radial-gradient(circle at center, #fbf0d9 0%, #edd6b1 100%);
+      box-shadow: inset 0 0 32px rgba(133, 77, 14, 0.32);
+      color: #361b09;
+      font-family: 'Dancing Script', cursive, serif;
+      font-size: 23px;
+      font-weight: 600;
+      line-height: 1.62;
+      outline: none;
+      white-space: pre-wrap;
+      user-select: text;
+    }
+    .scene-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(3, 7, 18, 0.78);
+      color: #fff;
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+    .scene-modal.active { display: flex; }
+    .scene-modal-card {
+      width: min(460px, 100%);
+      max-height: 85vh;
+      overflow: auto;
+      padding: 24px;
+      border: 1px solid rgba(255, 215, 130, 0.5);
+      border-radius: 16px;
+      background: #172033;
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.5);
+    }
+    .scene-modal-card button,
+    .scene-modal-card input { margin: 8px 8px 0 0; }
+    .scene-modal-card button {
+      padding: 8px 12px;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    #gift-preview-img { display: none; max-width: 100%; max-height: 45vh; }
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+  <div id="gramophone-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <button class="modal-close" id="close-gramophone">✕</button>
+      <div class="modal-title">🎺 Máy Hát Đĩa Than Kèn Đồng Cổ Điển</div>
+      <button class="track-btn" data-track="0">💿 1. Silent Night (Hộp Nhạc &amp; Đĩa Than Cổ Điển)</button>
+      <button class="track-btn" data-track="1">💿 2. Carol of the Bells (Giai Điệu Đêm Đông)</button>
+      <button class="track-btn" data-track="2">💿 3. We Wish You a Merry Christmas (Hòa Tấu Ấm Áp)</button>
+      <button class="track-btn" id="stop-gramophone" style="background:rgba(0,0,0,0.4);color:#fca5a5;">⏹ Dừng quay đĩa</button>
+    </div>
+  </div>
+  <div id="letter-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <button class="modal-close" id="close-letter">✕</button>
+      <div class="modal-title">✉️ Bức Thư Giáng Sinh Niêm Phong Sáp Đỏ</div>
+      <div id="letter-content" class="parchment-paper" contenteditable="true">Đêm Giáng Sinh an lành,
+
+Chào mừng bạn bước vào đại sảnh ấm áp của ngôi biệt thự gỗ mùa đông. Bên ngoài trời tuyết đang rơi trắng xóa, nhưng bên trong lò sưởi đá cuội luôn rực hồng ánh lửa, bàn đại tiệc phía sau đã bày sẵn gà tây nướng mật ong, bánh khúc cây Bûche de Noël và tách ca-cao nóng.
+
+Hãy dạo bước khắp phòng, bước lên cầu thang gỗ dẫn lên hành lang gác lửng hoặc mở các hộp quà kỷ niệm nhé!</div>
+    </div>
+  </div>
+  <div id="gift-modal" class="scene-modal">
+    <section class="scene-modal-card">
+      <button id="close-gift" type="button">Đóng</button>
+      <h2 id="gift-modal-title">Hộp quà kỷ niệm</h2>
+      <div id="photo-placeholder">Thêm ảnh kỷ niệm của bạn</div>
+      <img id="gift-preview-img" alt="Ảnh kỷ niệm" />
+      <input id="gift-file-input" type="file" accept="image/*" />
+    </section>
+  </div>
+
+  <script src="tree.js"></script>
+  <script src="santa.js"></script>
+  <script src="house.js"></script>
+</body>
+</html>
