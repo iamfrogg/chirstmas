@@ -1,0 +1,84 @@
+[
+  {
+    "id": "sofa_02",
+    "title": "Sofa 02",
+    "author": {
+      "Kirill Sannikov": "All"
+    },
+    "source": "https://polyhaven.com/a/sofa_02",
+    "license": "CC0-1.0",
+    "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "filesSHA256": {
+      "model.gltf": "bd117710418921ece26af1ecb0b64d66b56ab7f96ff500f96044c11029c962ac",
+      "textures/sofa_02_arm_2k.jpg": "1e6bb97f6c0d2a1b81b9aa3c67c26b65bc02aeed88b19373726f117c16f89980",
+      "textures/sofa_02_nor_gl_2k.jpg": "7e53cd96fdb33b960a0447c619e028aa833fc9c6bee2838346ab5c752ac95c68",
+      "textures/sofa_02_diff_2k.jpg": "d37c3c65d2bc4dfb9c61b8355cc0e5e0e92e34ae6affa819daa1cabe03d9e135",
+      "sofa_02.bin": "cb337e03211be0309afa1ded2b6cbb2d402c0f794aaf8828fba559d27a42d3f5"
+    }
+  },
+  {
+    "id": "gothic_coffee_table",
+    "title": "Gothic Coffee Table",
+    "author": {
+      "Ulan Cabanilla": "All"
+    },
+    "source": "https://polyhaven.com/a/gothic_coffee_table",
+    "license": "CC0-1.0",
+    "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "filesSHA256": {
+      "model.gltf": "a17c9ccd67a8cf1c2454bf5c2ed9e237a0e533869e5f6a0fe459ae73c4a487d9",
+      "textures/gothic_coffee_table_nor_gl_2k.jpg": "c6058ab8910b9462421dbfeb43851320e6d464df7b53f09eb78dc9b3cc4bb926",
+      "textures/gothic_coffee_table_diff_2k.jpg": "9e6d3aad11e2898c165906777117c6d4bacc6b3817cc720e1064b63d4d88f596",
+      "textures/gothic_coffee_table_arm_2k.jpg": "cf160023fdc398f42efaebb0fad1ff42876792607d51d4264674da6eee33f7b2",
+      "gothic_coffee_table.bin": "6f138d3da02e5d70b2cd0932b015d72a306b9f91acbbc8e6abdb2f4982eddb40"
+    }
+  },
+  {
+    "id": "side_table_01",
+    "title": "Side Table 01",
+    "author": {
+      "James Ray Cock": "All"
+    },
+    "source": "https://polyhaven.com/a/side_table_01",
+    "license": "CC0-1.0",
+    "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "filesSHA256": {
+      "model.gltf": "9ba10e46bb29f1739fc8cd22063a72bb321b30f0551a81db0eeda1da14b8c580",
+      "side_table_01.bin": "b1f2a0519fc61cded1fdeac8169ac5b077836052671cd39a35cb56576c9aa11e",
+      "textures/side_table_01_nor_gl_2k.jpg": "bc368d03f7b16194560919669e6e671c627d91c98068a562395469f950203b2b",
+      "textures/side_table_01_arm_2k.jpg": "135641036b9b436467f757510112362ddd7bf82b79bc6750345fde4be2d4bf81",
+      "textures/side_table_01_diff_2k.jpg": "a7db54db8c6a08629136d7422cf8029912b75cad56fb26173bd20c77027a4e1a"
+    }
+  },
+  {
+    "id": "carrot_cake",
+    "title": "Carrot Cake",
+    "author": {
+      "Greg Zaal": "photography",
+      "James Ray Cock": "processing"
+    },
+    "source": "https://polyhaven.com/a/carrot_cake",
+    "license": "CC0-1.0",
+    "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "filesSHA256": {
+      "model.gltf": "b12396657fd0d6d70138c67d51da807dd4db8dc66aa22e170112949e5148419a",
+      "textures/carrot_cake_arm_2k.jpg": "16394cf38c71a658f0a2d712131c222b80b43147fd70f9da698687a77f5882f2",
+      "carrot_cake.bin": "4390df681a8e7d1c1ec8640addb94e422073ccb88d0b1e73971e13cd48bb12cb",
+      "textures/carrot_cake_nor_gl_2k.jpg": "1761d9cf8b8d624b73bb34e68c4f8518a960a4d8a2495c3ef39b119e68b1ac93",
+      "textures/carrot_cake_diff_2k.jpg": "fc951493885a7d42e9bfb884bd80f0f2a9c4181c65578cfc2e583e827b832521"
+    }
+  },
+  {
+    "id": "sleigh",
+    "title": "Santa Claus's Sleigh",
+    "author": "unleasharun",
+    "source": "https://sketchfab.com/3d-models/00dfee50afad4153880d3a04d9a040aa",
+    "mirror": "https://huggingface.co/datasets/allenai/objaverse",
+    "license": "CC-BY-4.0",
+    "licenseURL": "http://creativecommons.org/licenses/by/4.0/",
+    "modifications": "Scaled for the scene; added Santa and warm rim lighting. Original mesh and textures retained.",
+    "filesSHA256": {
+      "model.glb": "dd885b5d87c3258793674f6d8eab066664a3418b0ace168270091fdf3369cc02"
+    }
+  }
+]

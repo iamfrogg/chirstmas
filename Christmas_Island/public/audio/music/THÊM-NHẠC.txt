@@ -1,0 +1,6 @@
+Đặt file .mp3, .m4a, .ogg hoặc .wav vào thư mục này.
+Tên bài trên web chính là tên file, không gồm phần mở rộng.
+Ví dụ: Silent Night.mp3 → Silent Night.
+Máy chủ local cập nhật danh sách mỗi lần mở máy đĩa than.
+Khi đưa web lên hosting, chạy lại bước build rồi triển khai để cập nhật danh sách.
+Chỉ thêm bản nhạc bạn có quyền sử dụng và chia sẻ.

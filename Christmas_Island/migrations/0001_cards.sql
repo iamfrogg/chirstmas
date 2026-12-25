@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS cards (
+ code TEXT PRIMARY KEY,
+ sender TEXT NOT NULL,
+ recipient TEXT NOT NULL,
+ letter TEXT NOT NULL,
+ photos TEXT NOT NULL,
+ expires INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS cards_expiry ON cards(expires);
+CREATE TABLE IF NOT EXISTS limits (
+ key TEXT PRIMARY KEY,
+ count INTEGER NOT NULL,
+ expires INTEGER NOT NULL
+);

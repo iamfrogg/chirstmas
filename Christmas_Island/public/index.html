@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b171d"><meta name="description" content="Một hòn đảo mùa đông, một lá thư, và những kỷ niệm dành riêng cho người bạn thương.">
+  <title>Giáng sinh an lành</title>
+  <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+ <div id="landing-backdrop"><canvas id="landing-snow" aria-hidden="true"></canvas></div>
+ <div id="canvas-container" aria-label="Hòn đảo Giáng sinh 3D"></div>
+ <div id="vignette"></div><div id="flash"></div>
+ <header id="masthead"><a class="brand" href="/" aria-label="Trang chủ"><span class="brand-star">✳</span><span>GIÁNG SINH<br><b>AN LÀNH</b></span></a><div class="header-right"><button id="settings-button" class="icon-button" aria-label="Cài đặt đồ họa và âm thanh">⚙</button></div></header>
+ <main id="landing">
+  <div class="landing-content">
+   <h1>Giáng sinh <em>an lành</em></h1>
+   
+   <div class="entry-actions">
+    <form id="redeem-form" class="entry-panel"><label for="code-input"><span class="small-icon">⌘</span> Nhập mã quà tặng</label><div class="code-row"><input id="code-input" autocomplete="off" placeholder="Nhập mã quà tặng" maxlength="24" aria-describedby="redeem-error"><button type="submit" aria-label="Mở mã quà tặng">↗</button></div><p id="redeem-error" class="error" role="alert"></p></form>
+    <button id="create-button" class="entry-panel create-panel"><span><span class="small-icon">✧</span> Tạo món quà của bạn</span><strong>Tạo mã quà tặng <span>↗</span></strong></button>
+   </div>
+   <button id="demo-button" class="text-button">Dạo thử <span>→</span></button>
+  </div>
+  <output id="load-status" role="status" hidden></output>
+ </main>
+ <audio id="journey-music" preload="none" loop></audio>
+ <button id="arrival" hidden><span class="arrival-title">Chạm để bắt đầu</span><span class="arrival-dot">✧</span></button>
+ <div id="hud" hidden><div id="crosshair"></div><button id="interact" hidden><kbd>E</kbd><span>Mở cửa</span></button><div class="hud-bottom"><button id="home-button" class="text-button" aria-label="Về trang đầu" title="Về trang đầu">←</button><span id="controls-hint">W A S D · Di chuyển &nbsp; / &nbsp; Kéo chuột · Nhìn quanh &nbsp; / &nbsp; E · Tương tác</span></div><div id="joystick" aria-label="Điều khiển di chuyển"><div></div></div><div id="look-zone" aria-label="Vuốt để nhìn quanh"></div></div>
+ <dialog id="create-dialog"><button class="close" data-close aria-label="Đóng">×</button><form id="create-form"><h2>Gửi một món quà</h2><div class="compose-grid"><section><div class="name-grid"><label>Tên bạn<input id="sender" maxlength="80" placeholder="Người gửi"></label><label>Gửi đến<input id="recipient" maxlength="80" placeholder="Người bạn thương"></label></div><label for="letter-input">Lá thư của bạn</label><textarea id="letter-input" maxlength="5000" rows="7" placeholder="Có những điều mình muốn nói với bạn…"></textarea><span id="letter-count" class="muted">0 / 5.000</span></section><section><label>Những kỷ niệm <span class="muted">· Không bắt buộc</span></label><label id="drop-area" for="photo-input" tabindex="0"><span>＋</span><strong>Thêm những bức ảnh</strong><small>Chọn ảnh, kéo thả hoặc dán Ctrl + V<br>Tối đa 3 ảnh · Mỗi ảnh tối đa 15 MB</small></label><input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple hidden><div id="photo-list"></div><p class="privacy">Ảnh chỉ hiện khi người nhận mở hộp quà.<br>Người có mã có thể xem. Quà tự hết hạn sau 30 ngày.</p></section></div><p id="create-error" class="error" role="alert"></p><button class="primary" id="save-button" type="submit">Gói quà & tạo mã <span>↗</span></button></form></dialog>
+ <dialog id="success-dialog"><button class="close" data-close aria-label="Đóng">×</button><h2>Mã quà của bạn</h2><p>Gửi mã hoặc đường dẫn này đến người bạn thương.</p><output id="created-code"></output><div class="button-row"><button id="copy-code" class="secondary">Sao chép mã</button><button id="copy-link" class="primary">Sao chép liên kết ↗</button></div><p id="expires-label" class="muted"></p><button id="open-created" class="text-button">Tự mở món quà →</button></dialog>
+ <dialog id="letter-dialog" class="paper"><button class="close" data-close aria-label="Gấp thư">×</button><p class="eyebrow">MỘT LÁ THƯ TRONG ĐÊM GIÁNG SINH</p><h2 id="letter-heading">Gửi bạn,</h2><div id="letter-body"></div><p id="letter-signature"></p><div class="wax-seal">✳</div></dialog>
+ <dialog id="photo-dialog"><button class="close" data-close aria-label="Đóng ảnh">×</button><p class="eyebrow" id="photo-heading">MỘT KỶ NIỆM ĐƯỢC GIỮ LẠI</p><img id="gift-image" alt="Ảnh kỷ niệm trong hộp quà"></dialog>
+ <dialog id="record-dialog"><button class="close" data-close aria-label="Đóng máy đĩa than">×</button><div class="record-layout"><div class="record-left"><h2>Một chút âm nhạc</h2><div id="turntable"><div class="record-plate"><div id="vinyl"><div class="record-label">WINTER<br>✳<br><small>SIDE A · 33 RPM</small></div></div></div><button id="tonearm" aria-label="Kéo kim vào đĩa để phát nhạc" title="Kéo kim vào đĩa hoặc nhấn để phát"><span></span></button><span class="table-brand">NOËL · ANALOGUE</span></div><p id="record-instruction">Chọn bài hát, rồi kéo kim vào đĩa.</p></div><section class="record-right"><h3>Những giai điệu mùa đông</h3><div id="track-list"></div><div class="record-controls"><button id="record-toggle" class="secondary">Phát / Tạm dừng</button><label>Âm lượng<input id="volume" type="range" min="0" max="1" value="0.65" step="0.05"></label></div><small class="muted">Âm nhạc chỉ vang lên trong căn nhà này.</small></section></div></dialog>
+ <dialog id="settings-dialog"><button class="close" data-close aria-label="Đóng">×</button><h2>Một chút điều chỉnh</h2><a href="/models/CREDITS.md" target="_blank" rel="noopener">Tác giả tài nguyên 3D</a><label>Đồ họa<select id="quality"><option value="auto">Tự động · Ưu tiên di chuyển mượt</option><option value="high">Máy tính · Chi tiết cao</option><option value="low">Mượt · Giữ mật độ cảnh</option></select></label><label class="check"><input id="reduced-motion" type="checkbox">Giảm rung camera và chớp sáng</label><label class="check"><input id="mute" type="checkbox">Tắt tất cả âm thanh</label><p class="muted">Đổi mức đồ họa có hiệu lực khi tải lại trang.</p><button id="apply-settings" class="primary">Lưu cài đặt</button></dialog>
+ <div id="toast" role="status" aria-live="polite"></div><div id="fatal-error" hidden role="alert"></div>
+ <script src="/scene/three.min.js"></script>
+ <script src="/scene/GLTFLoader.js"></script><script src="/scene/models.js"></script>
+ <script src="/scene/detail.js"></script><script src="/scene/quality.js"></script><script src="/scene/tree.js"></script><script src="/scene/santa.js"></script><script src="/scene/craft.js"></script><script src="/scene/interior.js"></script>
+<script src="/scene/chalet.js"></script>
+ <script src="/scene/batch.js"></script><script src="/scene/lighting.js"></script><script src="/scene/gate.js"></script><script src="/scene/forest.js"></script><script src="/scene/engine.js"></script><script src="/landing.js"></script><script src="/review.js"></script><script src="/app.js"></script>
+</body></html>

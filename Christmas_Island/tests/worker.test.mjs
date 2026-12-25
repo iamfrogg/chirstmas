@@ -1,0 +1,14 @@
+import test,{after} from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import worker from '../worker/standalone.mjs';
+const database=new DatabaseSync(':memory:');database.exec(readFileSync(new URL('../migrations/0001_cards.sql',import.meta.url),'utf8'));
+const DB={prepare(sql){const stmt=database.prepare(sql);let args=[];return{bind(...a){args=a;return this;},async first(){return stmt.get(...args)||null;},async run(){return stmt.run(...args);}};},async batch(list){return Promise.all(list.map(x=>x.run()));}};
+const pending=[];const ctx={waitUntil(p){pending.push(p);}};
+const env={DB,ASSETS:{fetch:async req=>new Response(new URL(req.url).pathname.endsWith('manifest.json')?'[]':'asset')}};
+after(async()=>{await Promise.all(pending);database.close();});
+test('Cloud worker creates and retrieves a gift with 30-day expiry',async()=>{const req=new Request('https://island.example/api/cards',{method:'POST',headers:{'Content-Type':'application/json','cf-connecting-ip':'192.0.2.1',origin:'https://island.example'},body:JSON.stringify({sender:'Linh',letter:'An lành',photos:[]})});const made=await worker.fetch(req,env,ctx);assert.equal(made.status,201);const {code,expires}=await made.json();assert.ok(expires>Date.now()+29*86400000);const opened=await worker.fetch(new Request('https://island.example/api/cards/'+code),env,ctx);assert.equal(opened.status,200);assert.equal((await opened.json()).letter,'An lành');});
+test('Scheduled cleanup removes expired gifts without requiring a visitor',async()=>{database.prepare('INSERT INTO cards VALUES (?,?,?,?,?,?)').run('EXPIRED','a','b','x','[]',1);await worker.scheduled({},env,ctx);await Promise.all(pending);assert.equal(database.prepare('SELECT * FROM cards WHERE code=?').get('EXPIRED'),undefined);});
+test('Missing DB returns a clear error; static assets still work',async()=>{assert.equal((await worker.fetch(new Request('https://island.example/api/cards/AAAAAAAAAAAAAAAAAAAA'),{ASSETS:env.ASSETS},ctx)).status,503);assert.equal(await (await worker.fetch(new Request('https://island.example/index.html'),env,ctx)).text(),'asset');});
+test('Audio manifests are served from bundled assets',async()=>{assert.deepEqual(await (await worker.fetch(new Request('https://island.example/api/music'),env,ctx)).json(),[]);});

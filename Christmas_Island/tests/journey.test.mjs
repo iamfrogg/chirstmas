@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+const element=()=>({hidden:false,textContent:'',style:{},lastElementChild:{textContent:''}});
+const els=new Map();const sandbox={console,window:null,document:{hidden:false,getElementById:id=>{if(!els.has(id))els.set(id,element());return els.get(id);}},requestAnimationFrame(){},Math};sandbox.window=sandbox;vm.createContext(sandbox);
+for(const f of ['three.min.js','lighting.js','engine.js'])vm.runInContext(readFileSync(new URL('../public/scene/'+f,import.meta.url),'utf8'),sandbox);
+const T=sandbox.THREE;
+function engine(){const e=Object.create(sandbox.ChristmasEngine.prototype);const events=[];Object.assign(e,{stableLights:{restore(){},update(){}},quality:'low',mode:'explore',time:0,openedAt:0,nextSanta:300,santaUntil:0,running:true,modalOpen:false,card:{photos:[]},keys:new Set(),touchMove:{x:0,y:0},floor:0,yaw:0,pitch:0,reducedMotion:true,clock:{getDelta:()=>.1},camera:new T.PerspectiveCamera(),world:{snowSystem:{},doorOpen:false,manorRoot:{},ambientHemi:{},moonDirLight:{},floorAt:()=>0,update(){},photos:[],doorWayGroup:new T.Group(),envelopeGroup:new T.Group(),gramophoneGroup:new T.Group()},tree:{root:{}},scene:{fog:{},background:{setHex(){}}},landscape:{root:{},update(){}},santa:{setVisible(){},update(){}},renderer:{render(){},getPixelRatio:()=>1,setPixelRatio(){}},onEvent:(type,data)=>events.push({type,data})});e.frameBudget=new sandbox.WinterFrameBudget(e.renderer);e.camera.position.set(0,1.72,61);return {e,events};}
+test('Santa triggers at 300 and 600 active seconds, never before',()=>{const{e,events}=engine();for(let i=0;i<2999;i++)e.loop();assert.equal(events.filter(x=>x.type==='santa').length,0);for(let i=0;i<2;i++)e.loop();assert.equal(events.filter(x=>x.type==='santa').length,1);for(let i=0;i<3000;i++)e.loop();assert.equal(events.filter(x=>x.type==='santa').length,2);});
+test('Hidden tabs pause active time without catching up on return',()=>{const{e}=engine();sandbox.document.hidden=true;e.loop();assert.equal(e.time,0);sandbox.document.hidden=false;e.loop();assert.equal(e.time,.1);});
+test('Chalet walls block entry; only the open arched doorway allows crossing',()=>{const{e}=engine();e.world.bounds={halfWidth:6,front:10,back:-3,doorHalfWidth:1.13};e.camera.position.set(0,1.72,10.3);assert.equal(e.resolve(0,10.05).z,10.3);e.world.doorOpen=true;assert.equal(e.resolve(0,10.05).z,10.05);e.camera.position.set(6.2,1.72,0);assert.equal(e.resolve(5.9,0).x,6.2);e.camera.position.set(3,1.72,10.3);assert.equal(e.resolve(3,10.05).z,10.3);});
+test('Movement hint hides on the first movement and stays hidden after stopping',()=>{const{e}=engine();const hint=sandbox.document.getElementById('controls-hint');hint.hidden=false;e.keys.add('KeyW');e.updateCamera(.016);assert.equal(hint.hidden,true);assert.equal(e.movementHintDismissed,true);e.keys.clear();e.updateCamera(.016);assert.equal(hint.hidden,true);});
+test('Touch joystick also dismisses the initial movement hint',()=>{const{e}=engine();const hint=sandbox.document.getElementById('controls-hint');hint.hidden=false;e.touchMove.y=-.5;e.updateCamera(.016);assert.equal(hint.hidden,true);});
+test('The sofa blocks walking through its upholstery while leaving the side aisle open',()=>{const{e}=engine();e.world.bounds={halfWidth:6,front:10,back:-3,doorHalfWidth:1.13};e.world.obstacles=[{x:0,z:3.7,w:4.65,d:1.45}];e.camera.position.set(0,1.9,4.8);assert.equal(e.resolve(0,4.5).z,4.8);e.camera.position.set(2.8,1.9,4.8);assert.equal(e.resolve(2.8,4.5).z,4.5);});
+test('Tree has solid clearance and explored house stays visible when walking back',()=>{const{e}=engine();const p=e.resolve(0,25);assert.ok(Math.hypot(p.x,p.z-24)>=5.59);e.camera.position.z=35;e.loop();assert.equal(e.world.manorRoot.visible,true);e.camera.position.z=60;e.loop();assert.equal(e.world.manorRoot.visible,true);});
+
+test('Walking covers the same distance at 10 and 60 FPS and cannot tunnel through furniture',()=>{
+ const slow=engine().e,fast=engine().e;slow.clock.getDelta=()=>.1;fast.clock.getDelta=()=>1/60;slow.keys.add('KeyW');fast.keys.add('KeyW');for(let i=0;i<10;i++)slow.loop();for(let i=0;i<60;i++)fast.loop();assert.ok(Math.abs(slow.camera.position.z-fast.camera.position.z)<.0001);assert.ok(Math.abs(slow.camera.position.z-57.9)<.0001);
+ slow.world.bounds={halfWidth:6,front:10,back:-3,doorHalfWidth:1.13};slow.world.obstacles=[{x:0,z:4,w:3,d:.12}];slow.camera.position.set(0,1.72,4.4);slow.clock.getDelta=()=>.25;slow.loop();assert.ok(slow.camera.position.z>=4.28,'Substeps must not cross a thin collision');
+});
+test('Adaptive resolution responds to sustained slow frames, bounded at 0.65 without removing geometry',()=>{
+ let ratio=1.5;const budget=new sandbox.WinterFrameBudget({getPixelRatio:()=>ratio,setPixelRatio:r=>ratio=r});for(let i=0;i<300;i++)budget.update(.1);assert.equal(ratio,.65);for(let i=0;i<300;i++)budget.update(1/60);assert.equal(ratio,.65);
+});
+
+test('Light slots stay present through culling and follow moving parent attachments',()=>{
+ const scene=new T.Scene(),g=new T.Group(),l=new T.PointLight(0xffcc99,3);scene.add(g);g.position.set(2,0,7);l.position.set(1,2,0);g.add(l);const stable=sandbox.WinterStableLights(T,scene);stable.update();assert.equal(l.parent,scene);assert.equal(l.position.x,3);assert.equal(l.intensity,3);g.visible=false;stable.restore();stable.update();assert.equal(l.intensity,0);assert.equal(l.visible,true);g.visible=true;g.position.x=8;stable.restore();stable.update();assert.equal(l.position.x,9);assert.equal(l.intensity,3);
+});

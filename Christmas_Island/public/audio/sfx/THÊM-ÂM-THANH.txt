@@ -1,0 +1,7 @@
+Các file tùy chọn (định dạng mp3, wav, ogg hoặc m4a):
+santa-laugh.mp3 — tiếng cười Ho ho ho, phát mỗi lần Noel xuất hiện.
+santa-music.mp3 — nhạc xe tuần lộc, chỉ phát trong chuyến bay.
+door.mp3 — tiếng mở cổng.
+fireworks.mp3 — pháo hoa lúc bước qua cổng.
+fireplace.mp3 — tiếng củi cháy, chỉ nghe trong nhà.
+Không có file sẽ không tạo âm thanh giả thay thế.
