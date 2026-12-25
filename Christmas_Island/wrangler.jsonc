@@ -3,7 +3,7 @@
  "main": "worker/standalone.mjs",
  "compatibility_date": "2026-11-01",
  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
- "d1_databases": [{ "binding": "DB", "database_name": "christmas-gifts", "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID", "migrations_dir": "migrations" }],
+ "d1_databases": [{ "binding": "DB", "database_name": "christmas-gifts", "database_id": "f9465a5e-e8b5-4623-895d-412a4cae978a", "migrations_dir": "migrations" }],
  "triggers": { "crons": ["*/15 * * * *"] },
  "observability": { "enabled": false }
 }
